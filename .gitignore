@@ -1,0 +1,11 @@
+**/.env*
+**/.adk/
+**/.venv/
+**/__pycache__/
+*.pyc
+*.log
+*.db
+*.pem
+*.key
+*credentials*.json
+*service_account*.json

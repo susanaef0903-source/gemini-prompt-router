@@ -1,0 +1,46 @@
+[
+  {
+    "case": "Python syntax",
+    "p_fast": 0.9960017291109697,
+    "tier": "fast",
+    "threshold": 0.7,
+    "prompt": "How do I get the length of a Python list?",
+    "decision": 1147,
+    "generation": 1110,
+    "tokens": 103,
+    "truncated": false
+  },
+  {
+    "case": "Ledger design",
+    "p_fast": 0.14482314183550044,
+    "tier": "reasoning",
+    "threshold": 0.7,
+    "prompt": "For a multi region payment ledger, explain the tradeoff between availability and consistency during a partition in two sentences.",
+    "decision": 297,
+    "generation": 7185,
+    "tokens": 528,
+    "truncated": false
+  },
+  {
+    "case": "SQL at 30%",
+    "p_fast": 0.507193545817301,
+    "tier": "fast",
+    "threshold": 0.3,
+    "prompt": "How can I optimize SELECT * FROM orders WHERE YEAR(created_at)=2025 ORDER BY id LIMIT 50?",
+    "decision": 295,
+    "generation": 3019,
+    "tokens": 535,
+    "truncated": true
+  },
+  {
+    "case": "SQL at 85%",
+    "p_fast": 0.507193545817301,
+    "tier": "reasoning",
+    "threshold": 0.85,
+    "prompt": "How can I optimize SELECT * FROM orders WHERE YEAR(created_at)=2025 ORDER BY id LIMIT 50?",
+    "decision": 1034,
+    "generation": 24696,
+    "tokens": 1861,
+    "truncated": true
+  }
+]

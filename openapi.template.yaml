@@ -1,0 +1,34 @@
+openapi: 3.0.3
+info: {title: Workshop Developer Prompt Router, version: 1.0.0}
+servers:
+  - url: https://model-router-api.example.com
+components:
+  securitySchemes:
+    api_key: {type: apiKey, in: header, name: x-api-key}
+x-google-api-management:
+  backends:
+    fast:
+      address: https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/publishers/google/models/gemini-3.5-flash-lite:generateContent
+      deadline: 60.0
+      pathTranslation: CONSTANT_ADDRESS
+    reasoning:
+      address: https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/publishers/google/models/gemini-4-neon:generateContent
+      deadline: 60.0
+      pathTranslation: CONSTANT_ADDRESS
+  ai:
+    models:
+      routing:
+        routers:
+          developer-router:
+            defaultModel: {backend: fast, targetModel: google/gemini-3.5-flash-lite}
+            rules:
+              - {model: reasoning, backend: reasoning, targetModel: google/gemini-4-neon}
+paths:
+  /v1/chat/completions:
+    post:
+      operationId: routeDeveloperPrompt
+      security:
+        - api_key: []
+      x-google-model-router: developer-router
+      responses:
+        '200': {description: Chat response}
